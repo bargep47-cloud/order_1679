@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pratik Orders</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input, button { padding: 8px; margin: 5px; }
+        .card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+        .pack { background: #fff3cd; }
+        .packed { background: #cce5ff; }
+        .delivered { background: #d4edda; }
+    </style>
+</head>
+<body>
+
+<h2>Order_1679 System</h2>
+
+<form method="POST" action="/add">
+    <input name="customer_name" placeholder="Customer Name" required>
+    <input name="mobile" placeholder="Mobile" required>
+    <input name="address" placeholder="Address" required>
+    <input name="item" placeholder="Item" required>
+    <input name="total_amount" placeholder="Total Amount" required>
+    <button type="submit">Add Order</button>
+</form>
+
+<hr>
+
+<form method="GET">
+    <input name="search" placeholder="Search name or mobile">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+{% for order in orders %}
+<div class="card {{ order[6]|lower }}">
+    <b>{{ order[1] }}</b><br>
+    {{ order[2] }}<br>
+    {{ order[3] }}<br>
+    Item: {{ order[4] }}<br>
+    ₹ {{ order[5] }}<br>
+    Status: <b>{{ order[6] }}</b><br><br>
+
+    <a href="/update/{{ order[0] }}/Pack">Pack</a>
+    <a href="/update/{{ order[0] }}/Packed">Packed</a>
+    <a href="/update/{{ order[0] }}/Delivered">Delivered</a>
+</div>
+{% endfor %}
+
+</body>
+</html>
